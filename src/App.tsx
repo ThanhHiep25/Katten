@@ -35,7 +35,22 @@ export function App() {
     gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
 
+    const handleAnchorClick = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      const anchor = target?.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!anchor) return;
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+      const el = document.querySelector(href);
+      if (!el) return;
+      event.preventDefault();
+      lenis.scrollTo(el as HTMLElement, { duration: 1.2 });
+    };
+
+    document.addEventListener('click', handleAnchorClick);
+
     return () => {
+      document.removeEventListener('click', handleAnchorClick);
       gsap.ticker.remove(onTick);
       lenis.destroy();
     };
