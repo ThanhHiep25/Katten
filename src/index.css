@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f5f2eb;
+  --color-surface: #eae4d7;
+  --color-surface-hover: #e3dfd5;
+  --color-ink: #141414;
+  --color-ink-secondary: #5e5b54;
+  --color-ink-muted: #8a867d;
+  --color-ink-watermark: rgba(20, 20, 19, 0.075);
+  --color-border-subtle: rgba(20, 20, 19, 0.1);
+  --color-border-strong: rgba(20, 20, 19, 0.22);
+
+  --font-sans: "Geist", system-ui, -apple-system, sans-serif;
+  --font-display: "Geist", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist", system-ui, -apple-system, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .katten-container {
+    @apply mx-auto w-full max-w-[1200px] px-5 md:px-8;
+  }
+
+  .eyebrow {
+    @apply font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted;
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-ring-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-hero-fade-up {
+  animation: hero-fade-up 0.7s var(--ease-out-expo) both;
+}
+
+.animate-hero-ring {
+  animation: hero-ring-in 0.85s var(--ease-out-expo) both;
+}
+
+@keyframes headphone-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(38px) scale(0.86) rotate(-5deg);
+    filter: blur(6px) drop-shadow(0 12px 20px rgba(20, 20, 19, 0.08));
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.02) rotate(1deg);
+    filter: blur(0) drop-shadow(0 38px 50px rgba(20, 20, 19, 0.2));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+    filter: blur(0) drop-shadow(0 34px 46px rgba(20, 20, 19, 0.18));
+  }
+}
+
+@keyframes headphone-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-headphone-entrance {
+  animation:
+    headphone-reveal 1.05s var(--ease-out-expo) 0.12s both,
+    headphone-float 5.5s ease-in-out 1.25s infinite;
+}
+
+@keyframes medallion-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-medallion-float {
+  animation: medallion-float 6s ease-in-out infinite;
+}
+
+@keyframes angle-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-angle-in {
+  animation: angle-fade-in 0.4s var(--ease-out-expo) both;
+}
