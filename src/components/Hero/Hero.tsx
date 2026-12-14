@@ -1,6 +1,6 @@
-import { type MouseEvent, useEffect, useRef, useState } from 'react';
-import { useLanguage } from '../../i18n/useLanguage';
-import { MagicRings } from './MagicRings';
+import { type MouseEvent, useEffect, useRef, useState } from "react";
+import { useLanguage } from "../../i18n/useLanguage";
+import { MagicRings } from "./MagicRings";
 
 interface YTPlayer {
   playVideo: () => void;
@@ -34,10 +34,10 @@ declare global {
   }
 }
 
-const YOUTUBE_TRACK_ID = 'S2MznNp39EE';
-const LOCAL_AUDIO_PATH = '/audio/preview.mp3';
+const YOUTUBE_TRACK_ID = "S2MznNp39EE";
+const LOCAL_AUDIO_PATH = "/audio/preview.mp3";
 
-export type TuningModeId = 'flat' | 'warm' | 'stage';
+export type TuningModeId = "flat" | "warm" | "stage";
 
 interface HeroProps {
   tuningMode: TuningModeId;
@@ -45,9 +45,9 @@ interface HeroProps {
 }
 
 const HERO_MODES: { id: TuningModeId; en: string; vi: string }[] = [
-  { id: 'flat', en: 'Flat', vi: 'Phẳng' },
-  { id: 'warm', en: 'Warm', vi: 'Âm ấm' },
-  { id: 'stage', en: 'Stage', vi: 'Mở rộng' },
+  { id: "flat", en: "Flat", vi: "Phẳng" },
+  { id: "warm", en: "Warm", vi: "Âm ấm" },
+  { id: "stage", en: "Stage", vi: "Mở rộng" },
 ];
 
 const EQ_PRESETS: Record<
@@ -81,8 +81,8 @@ export function Hero({ tuningMode, onChangeTuningMode }: HeroProps) {
     const onScroll = () => {
       setScrollY(Math.min(window.scrollY, 500));
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
@@ -114,9 +114,9 @@ export function Hero({ tuningMode, onChangeTuningMode }: HeroProps) {
     if (!audioCtxRef.current) {
       const ctx = new AudioCtx();
       const low = ctx.createBiquadFilter();
-      low.type = 'lowshelf';
+      low.type = "lowshelf";
       const high = ctx.createBiquadFilter();
-      high.type = 'highshelf';
+      high.type = "highshelf";
 
       const preset = EQ_PRESETS[tuningMode];
       low.frequency.value = preset.lowFreq;
@@ -132,7 +132,7 @@ export function Hero({ tuningMode, onChangeTuningMode }: HeroProps) {
       highShelfRef.current = high;
     }
 
-    if (audioCtxRef.current.state === 'suspended') {
+    if (audioCtxRef.current.state === "suspended") {
       void audioCtxRef.current.resume();
     }
 
@@ -169,9 +169,9 @@ export function Hero({ tuningMode, onChangeTuningMode }: HeroProps) {
         const filter = graph.ctx.createBiquadFilter();
         const oscGain = graph.ctx.createGain();
 
-        osc.type = idx === 0 ? 'sine' : 'triangle';
+        osc.type = idx === 0 ? "sine" : "triangle";
         osc.frequency.value = freq;
-        filter.type = 'lowpass';
+        filter.type = "lowpass";
         filter.frequency.value = 620;
         oscGain.gain.value = idx === 0 ? 0.14 : 0.05;
 
@@ -184,7 +184,11 @@ export function Hero({ tuningMode, onChangeTuningMode }: HeroProps) {
       masterGainRef.current = master;
     }
 
-    masterGainRef.current.gain.setTargetAtTime(0.16, graph.ctx.currentTime, 0.35);
+    masterGainRef.current.gain.setTargetAtTime(
+      0.16,
+      graph.ctx.currentTime,
+      0.35,
+    );
     setAudioPlaying(true);
   };
 
@@ -238,9 +242,13 @@ export function Hero({ tuningMode, onChangeTuningMode }: HeroProps) {
       mountPlayer();
     };
 
-    if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
-      const script = document.createElement('script');
-      script.src = 'https://www.youtube.com/iframe_api';
+    if (
+      !document.querySelector(
+        'script[src="https://www.youtube.com/iframe_api"]',
+      )
+    ) {
+      const script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
       script.async = true;
       document.head.appendChild(script);
     }
@@ -251,16 +259,16 @@ export function Hero({ tuningMode, onChangeTuningMode }: HeroProps) {
 
     try {
       if (!localAudioRef.current) {
-        const res = await fetch(LOCAL_AUDIO_PATH, { method: 'HEAD' });
-        const contentType = res.headers.get('content-type') ?? '';
-        if (!res.ok || contentType.includes('text/html')) {
+        const res = await fetch(LOCAL_AUDIO_PATH, { method: "HEAD" });
+        const contentType = res.headers.get("content-type") ?? "";
+        if (!res.ok || contentType.includes("text/html")) {
           localAudioFailedRef.current = true;
           return false;
         }
 
         const audio = new Audio(LOCAL_AUDIO_PATH);
         audio.loop = true;
-        audio.crossOrigin = 'anonymous';
+        audio.crossOrigin = "anonymous";
 
         const graph = ensureAudioGraph();
         if (graph) {
@@ -271,7 +279,7 @@ export function Hero({ tuningMode, onChangeTuningMode }: HeroProps) {
         localAudioRef.current = audio;
       }
 
-      if (audioCtxRef.current?.state === 'suspended') {
+      if (audioCtxRef.current?.state === "suspended") {
         await audioCtxRef.current.resume();
       }
       await localAudioRef.current.play();
@@ -332,7 +340,7 @@ export function Hero({ tuningMode, onChangeTuningMode }: HeroProps) {
       id="hero"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative overflow-hidden bg-[#F5F2EB] pt-4 pb-8 md:pb-10"
+      className="relative overflow-hidden bg-[#F5F2EB] pt-2 pb-12 md:pt-4 md:pb-14"
     >
       <div
         aria-hidden="true"
@@ -349,41 +357,29 @@ export function Hero({ tuningMode, onChangeTuningMode }: HeroProps) {
           className="absolute inset-0 opacity-[0.025]"
           style={{
             backgroundImage:
-              'radial-gradient(#141414 0.7px, transparent 0.7px)',
-            backgroundSize: '14px 14px',
+              "radial-gradient(#141414 0.7px, transparent 0.7px)",
+            backgroundSize: "14px 14px",
           }}
         />
         <MagicRings
-          ringCount={audioPlaying ? 7 : tuningMode === 'stage' ? 6 : 5}
+          ringCount={audioPlaying ? 7 : tuningMode === "stage" ? 6 : 5}
           speed={
             audioPlaying
               ? 0.42
-              : tuningMode === 'stage'
+              : tuningMode === "stage"
                 ? 0.3
-                : tuningMode === 'warm'
+                : tuningMode === "warm"
                   ? 0.18
                   : 0.24
           }
-          baseColor={tuningMode === 'warm' ? '#5C3A21' : '#4B3626'}
+          baseColor={tuningMode === "warm" ? "#5C3A21" : "#4B3626"}
           accentColor="#B89B72"
           maxOpacity={audioPlaying ? 0.34 : 0.22}
         />
       </div>
 
-      <div className="katten-container relative z-10 flex min-h-[calc(100svh-76px)] flex-col justify-between">
-        <div className="relative grid flex-1 place-items-center py-6">
-          <div
-            className="animate-hero-ring pointer-events-none relative col-start-1 row-start-1 flex h-[min(640px,86vw)] w-[min(640px,86vw)] items-center justify-center rounded-full border border-[#141414]/10 transition-opacity duration-200"
-            style={{ opacity: 1 - scrollProgress * 0.65 }}
-            aria-hidden="true"
-          >
-            <div className="h-[78%] w-[78%] rounded-full border border-dashed border-[#141414]/10" />
-            <span className="absolute -top-1.5 h-3 w-px bg-[#141414]/25" />
-            <span className="absolute -bottom-1.5 h-3 w-px bg-[#141414]/25" />
-            <span className="absolute -left-1.5 h-px w-3 bg-[#141414]/25" />
-            <span className="absolute -right-1.5 h-px w-3 bg-[#141414]/25" />
-          </div>
-
+      <div className="katten-container relative z-10 flex min-h-[calc(100dvh-112px)] flex-col justify-between md:min-h-[calc(100svh-116px)]">
+        <div className="relative -mt-12 grid flex-1 place-items-center py-4 md:-mt-4 md:py-6">
           <h1
             className="animate-hero-fade-up relative z-1 col-start-1 row-start-1 m-0 flex select-none flex-col items-center text-center font-sans text-[clamp(80px,15.5vw,210px)] font-extrabold leading-[0.84] tracking-[-0.04em] text-[#141414]/[0.06] transition-transform duration-300 ease-out"
             style={{
@@ -404,7 +400,7 @@ export function Hero({ tuningMode, onChangeTuningMode }: HeroProps) {
               className="group inline-flex items-center gap-2 rounded-full border border-[#141414]/12 px-4 py-2 font-sans text-xs font-medium text-[#5E5B54] transition-colors duration-200 hover:border-[#141414]/30 hover:text-[#141414]"
             >
               <span>
-                {locale === 'vi' ? 'Cuộn để khám phá' : 'Scroll to explore'}
+                {locale === "vi" ? "Cuộn để khám phá" : "Scroll to explore"}
               </span>
               <span
                 aria-hidden="true"
@@ -420,35 +416,35 @@ export function Hero({ tuningMode, onChangeTuningMode }: HeroProps) {
               aria-pressed={audioPlaying}
               className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 font-sans text-xs font-medium transition-all duration-200 ${
                 audioPlaying
-                  ? 'bg-[#141414] text-[#F5F2EB]'
-                  : 'bg-[#EAE4D7]/80 text-[#5E5B54] hover:bg-[#EAE4D7] hover:text-[#141414]'
+                  ? "bg-[#141414] text-[#F5F2EB]"
+                  : "bg-[#EAE4D7]/80 text-[#5E5B54] hover:bg-[#EAE4D7] hover:text-[#141414]"
               }`}
             >
               <span className="flex h-3 items-end gap-0.5" aria-hidden="true">
                 <span
                   className={`w-0.5 rounded-full bg-current transition-all ${
-                    audioPlaying ? 'h-3 animate-pulse' : 'h-1.5'
+                    audioPlaying ? "h-3 animate-pulse" : "h-1.5"
                   }`}
                 />
                 <span
                   className={`w-0.5 rounded-full bg-current transition-all ${
-                    audioPlaying ? 'h-2 animate-pulse' : 'h-2.5'
+                    audioPlaying ? "h-2 animate-pulse" : "h-2.5"
                   }`}
                 />
                 <span
                   className={`w-0.5 rounded-full bg-current transition-all ${
-                    audioPlaying ? 'h-3 animate-pulse' : 'h-1.5'
+                    audioPlaying ? "h-3 animate-pulse" : "h-1.5"
                   }`}
                 />
               </span>
               <span>
                 {audioPlaying
-                  ? locale === 'vi'
-                    ? 'Dừng âm sắc'
-                    : 'Stop acoustic'
-                  : locale === 'vi'
-                    ? 'Nghe thử âm sắc'
-                    : 'Acoustic preview'}
+                  ? locale === "vi"
+                    ? "Dừng âm sắc"
+                    : "Stop acoustic"
+                  : locale === "vi"
+                    ? "Nghe thử âm sắc"
+                    : "Acoustic preview"}
               </span>
             </button>
 
@@ -468,11 +464,11 @@ export function Hero({ tuningMode, onChangeTuningMode }: HeroProps) {
                     onClick={() => onChangeTuningMode(m.id)}
                     className={`cursor-pointer rounded-full px-3 py-1 font-sans text-[11px] font-medium transition-all duration-200 ${
                       active
-                        ? 'bg-[#141414] text-[#F5F2EB]'
-                        : 'text-[#5E5B54] hover:text-[#141414]'
+                        ? "bg-[#141414] text-[#F5F2EB]"
+                        : "text-[#5E5B54] hover:text-[#141414]"
                     }`}
                   >
-                    {locale === 'vi' ? m.vi : m.en}
+                    {locale === "vi" ? m.vi : m.en}
                   </button>
                 );
               })}
@@ -480,17 +476,17 @@ export function Hero({ tuningMode, onChangeTuningMode }: HeroProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
-            <span className="font-sans text-xs font-medium tracking-[0.02em] text-[#5E5B54]">
-              {locale === 'vi'
-                ? 'Nhôm 6061-T6 • Vải Cotton-Linen • 310g'
-                : '6061-T6 Aluminum • Cotton-Linen Canvas • 310g'}
+            <span className="font-sans text-[11px] font-medium tracking-[0.02em] text-[#5E5B54] md:text-xs">
+              {locale === "vi"
+                ? "Nhôm 6061-T6 • Vải Cotton-Linen • 310g"
+                : "6061-T6 Aluminum • Cotton-Linen Canvas • 310g"}
             </span>
             <a
               href="#configurator"
               className="group hidden items-center gap-1.5 font-sans text-xs font-semibold text-[#141414] transition-opacity hover:opacity-75 sm:inline-flex"
             >
               <span>
-                {locale === 'vi' ? 'Tùy chỉnh mẫu' : 'Configure yours'}
+                {locale === "vi" ? "Tùy chỉnh mẫu" : "Configure yours"}
               </span>
               <span
                 aria-hidden="true"

@@ -255,15 +255,16 @@ export function StickyHeadphone({
       aria-hidden="true"
       className="pointer-events-none sticky top-0 z-20 mb-[-100svh] grid h-svh w-full place-items-center overflow-x-clip"
     >
-      <div
-        ref={shadowRef}
-        className="col-start-1 row-start-1 mt-[min(390px,60vw)] h-6 w-[min(280px,48vw)] rounded-full bg-[#141414]/15 blur-xl will-change-transform"
-      />
+      <div className="col-start-1 row-start-1 grid -translate-y-[84px] place-items-center md:-translate-y-[60px]">
+        <div
+          ref={shadowRef}
+          className="col-start-1 row-start-1 mt-[min(220px,42vw)] h-6 w-[min(240px,46vw)] rounded-full bg-[#141414]/15 blur-xl will-change-transform md:mt-[min(360px,54vw)] md:w-[min(280px,48vw)]"
+        />
 
-      <div
-        ref={scrollRigRef}
-        className="col-start-1 row-start-1 will-change-transform"
-      >
+        <div
+          ref={scrollRigRef}
+          className="col-start-1 row-start-1 will-change-transform"
+        >
         <div ref={entranceRef} className="relative will-change-transform">
           <div ref={tiltRigRef} className="relative will-change-transform">
             <div
@@ -283,6 +284,7 @@ export function StickyHeadphone({
             />
           </div>
         </div>
+      </div>
       </div>
     </div>
   );
